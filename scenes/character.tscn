@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://mxun4wrpe4k5"]
+
+[ext_resource type="Script" path="res://scripts/character/character.gd" id="1_4hwcu"]
+[ext_resource type="Texture2D" uid="uid://bb5ukh5dlbdkr" path="res://assets/character/yellowbird-downflap.png" id="1_a843h"]
+[ext_resource type="Texture2D" uid="uid://2hdeylol2k68" path="res://assets/character/yellowbird-midflap.png" id="2_6gnnj"]
+[ext_resource type="Texture2D" uid="uid://cv1kfo8a1ehgm" path="res://assets/character/yellowbird-upflap.png" id="3_b4knu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kfs0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_a843h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6gnnj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b4knu")
+}],
+"loop": true,
+"name": &"flap",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4jd5l"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5x3p8"]
+radius = 7.0
+
+[node name="Character" type="CharacterBody2D"]
+script = ExtResource("1_4hwcu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_kfs0g")
+animation = &"flap"
+frame_progress = 0.476151
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4jd5l")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_5x3p8")

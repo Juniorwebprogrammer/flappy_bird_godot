@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bsa4g786vblo4"]
+
+[ext_resource type="Script" path="res://scripts/world/world.gd" id="1_8gx08"]
+[ext_resource type="PackedScene" uid="uid://dhergp0cp1k70" path="res://scenes/pipe.tscn" id="2_tf7j8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8xot"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_8gx08")
+pipe_scene = ExtResource("2_tf7j8")
+
+[node name="PipeContainer" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_c8xot")
+
+[node name="SpawnTimer" type="Timer" parent="."]

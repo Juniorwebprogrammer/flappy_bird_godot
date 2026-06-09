@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://34w6xj8u3qpr"]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_hdi7s"]
+[ext_resource type="PackedScene" uid="uid://mxun4wrpe4k5" path="res://scenes/character.tscn" id="1_nqfuk"]
+[ext_resource type="PackedScene" uid="uid://bsa4g786vblo4" path="res://scenes/world.tscn" id="2_1ubg8"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_hdi7s")
+
+[node name="Character" parent="." instance=ExtResource("1_nqfuk")]
+position = Vector2(74, 184)
+
+[node name="World" parent="." instance=ExtResource("2_1ubg8")]
+position = Vector2(120, 258)
